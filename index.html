@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Uniformes — UMFs</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Controle de Uniformes — UMFs</h1>
+      <p id="status-conexao">Carregando dados...</p>
+    </div>
+    <button id="btn-atualizar" type="button">Atualizar agora</button>
+  </header>
 
+  <main class="container">
+    <section class="resumo" aria-label="Resumo geral">
+      <div class="card">
+        <span>Total de UMFs</span>
+        <strong id="total-umfs">0</strong>
+      </div>
+      <div class="card">
+        <span>1° Semestre — Entregues</span>
+        <strong id="entregues-s1">0</strong>
+      </div>
+      <div class="card">
+        <span>2° Semestre — Entregues</span>
+        <strong id="entregues-s2">0</strong>
+      </div>
+    </section>
+
+    <section class="filtros" aria-label="Filtros de consulta">
+      <div class="campo">
+        <label for="filtro-operacao">Operação</label>
+        <select id="filtro-operacao">
+          <option value="TODAS">Todas</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="filtro-gerencia">Gerência</label>
+        <select id="filtro-gerencia">
+          <option value="TODAS">Todas</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="filtro-s1">1° Semestre</label>
+        <select id="filtro-s1">
+          <option value="TODOS">Todos</option>
+          <option value="Entregue">Entregue</option>
+          <option value="Pendente">Pendente</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="filtro-s2">2° Semestre</label>
+        <select id="filtro-s2">
+          <option value="TODOS">Todos</option>
+          <option value="Entregue">Entregue</option>
+          <option value="Pendente">Pendente</option>
+        </select>
+      </div>
+
+      <div class="campo busca">
+        <label for="filtro-busca">Buscar UMF</label>
+        <input id="filtro-busca" type="search" placeholder="Ex.: ANANINDEUA, SANTARÉM..." />
+      </div>
+
+      <div class="campo acao-limpar">
+        <button id="btn-limpar" type="button">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="tabela-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Operação</th>
+            <th>Gerência</th>
+            <th>Nº</th>
+            <th>UMF</th>
+            <th>1° Semestre</th>
+            <th>2° Semestre</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
