@@ -1,1 +1,162 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --borda: #334155;
+  --texto: #f8fafc;
+  --muted: #94a3b8;
+  --ok-bg: #14532d;
+  --ok-txt: #86efac;
+  --pend-bg: #78350f;
+  --pend-txt: #fde68a;
+  --primaria: #2563eb;
+}
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--borda);
+  background: #111827;
+}
+
+.topo p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--texto);
+  padding: 8px 12px;
+}
+
+button {
+  cursor: pointer;
+  background: var(--primaria);
+  border-color: var(--primaria);
+  font-weight: 600;
+}
+
+#btn-limpar {
+  background: transparent;
+  border-color: var(--borda);
+  font-weight: 500;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card strong {
+  font-size: 1.6rem;
+}
+
+.filtros {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tabela-box {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+th {
+  background: #162032;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.entregue {
+  background: var(--ok-bg);
+  color: var(--ok-txt);
+}
+
+.badge.pendente {
+  background: var(--pend-bg);
+  color: var(--pend-txt);
+}
